@@ -1,0 +1,34 @@
+using System.Globalization;
+
+string date1 = "2023-12-25";
+DateTime parsed = DateTime.Parse(date1);
+Console.WriteLine($"{date1} -> {parsed}");
+
+
+string date2 = "2023-12-25";
+DateTime parsedexact = DateTime.ParseExact(date2, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+Console.WriteLine($"{date2} -> {parsedexact}");
+
+Console.WriteLine("Введите число(день/месяц/год)");
+string datetry = Console.ReadLine(); 
+if (DateTime.TryParse(datetry, out DateTime resulttry))
+{
+    Console.WriteLine($"{datetry} -> {resulttry}");
+}
+else
+{
+    Console.WriteLine($"Ошибка");
+}
+
+
+Console.WriteLine("Введите число(день/месяц/год час:минуты)");
+string datetryexa = Console.ReadLine();
+if (DateTime.TryParseExact(datetryexa, "dd-MM-yyyy HH:mm",
+    CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime resulttryexa))
+{
+    Console.WriteLine($"{datetryexa} -> {resulttryexa}");
+}
+else
+{
+    Console.WriteLine($"Ошибка");
+}
